@@ -1,6 +1,6 @@
 # fakephoto spanner
 
-将AI生成的超拟真图片转换为带有各种镜头参数的RAW图片（随机编造的数据），形成一个从各方面都完美的"假的真图片"。
+将AI生成的超拟真图片转换为带有各种镜头参数的RAW或jpg图片（自定义数据），制造"假的真图片"。
 
 ## 功能特性
 
@@ -217,24 +217,30 @@ python -m pytest tests/
 
 ## 许可证
 
-本项目采用 MIT 许可证 - 查看 [LICENSE](LICENSE) 文件了解详情。
+This software is free to use for personal, non-commercial purposes only.
+本软件仅供个人非商业用途使用。
 
+Any commercial use (including but not limited to selling the software, 
+using it in a commercial product, or using it for business operations) 
+is strictly prohibited without written permission from the author.
+
+-未经作者书面许可，严禁任何商业用途（包括但不限于销售软件、
+在商业产品中使用或用于商业运营）。
+
+For commercial licensing, please contact: ninepoin4@gmail.com
+-如需商业授权，请联系：ninepoin4@gmail.com/微信：ly2336520586
+![alt text](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-lightgrey.svg)
 ## 贡献
 
 欢迎提交Issue和Pull Request！
 
-1. Fork本项目
-2. 创建功能分支 (`git checkout -b feature/AmazingFeature`)
-3. 提交更改 (`git commit -m 'Add some AmazingFeature'`)
-4. 推送到分支 (`git push origin feature/AmazingFeature`)
-5. 打开Pull Request
 
 ## 技术支持
 
 如有问题或建议，请：
-1. 查看 [Wiki](https://github.com/yourusername/ai2dng/wiki)
-2. 提交 [Issue](https://github.com/yourusername/ai2dng/issues)
-3. 发送邮件至 ai@example.com
+1. 查看文档
+2. 提交issues
+3. 发送邮件至 ninepoin4@gmail.com
 
 ---
 
