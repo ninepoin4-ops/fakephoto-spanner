@@ -1,0 +1,179 @@
+{
+  "generation_mode": "metadata_only",
+  "generation_timestamp": "2026-01-09T10:55:30.612198",
+  "image_analysis": {
+    "filename": "t.jpg",
+    "filesize": 675,
+    "analysis_time": "2026-01-09T10:55:30.612198",
+    "detected_scenes": [
+      "general"
+    ],
+    "inferred_light": "general",
+    "inferred_motion": "static"
+  },
+  "camera": {
+    "make": "Canon",
+    "model": "EOS R5",
+    "year": 2020,
+    "sensor": {
+      "width": 8192,
+      "height": 5464,
+      "megapixels": 45.0,
+      "cfa_pattern": "BGGR",
+      "bit_depth": 14,
+      "black_level": [
+        512,
+        512,
+        512,
+        512
+      ],
+      "white_level": 16383,
+      "iso_range": [
+        100,
+        51200
+      ],
+      "dynamic_range": 14.6
+    },
+    "lens": {
+      "mount": "Canon RF",
+      "typical_lens": "RF 24-70mm F2.8 L IS USM"
+    },
+    "features": {
+      "in_body_stabilization": true,
+      "max_shutter_speed": 0.000125,
+      "max_fps": 20,
+      "video_8k": true
+    },
+    "metadata_template": {
+      "unique_camera_model": "Canon EOS R5",
+      "localized_camera_model": "EOS R5",
+      "software": "EOS R5 Firmware 1.8.1"
+    }
+  },
+  "depth_of_field": {
+    "scene_type": "architecture",
+    "scene_description": "建筑摄影 - 全景深",
+    "focal_length_mm": 35,
+    "aperture_fnumber": 22.0,
+    "subject_distance_m": 8.799110247610821,
+    "depth_of_field_quality": "very_deep",
+    "background_blur_intensity": "none",
+    "applications": [
+      "建筑",
+      "室内",
+      "结构"
+    ],
+    "dof_calculation": {
+      "hyperfocal_distance": 1.8910606060606063,
+      "near_limit": 1.5616502997610335,
+      "far_limit": -2.4209996472378075,
+      "total_dof": -3.982649946998841,
+      "in_focus_range": [
+        1.5616502997610335,
+        -2.4209996472378075
+      ],
+      "circle_of_confusion": 0.03
+    },
+    "recommendations": [
+      "景深有限，注意对焦准确性"
+    ]
+  },
+  "motion_blur": {
+    "motion_type": "moderate",
+    "motion_description": "中速运动（跑步、自行车）",
+    "subject_speed_mps": 3.1484067247244156,
+    "subject_distance_m": 8.799110247610821,
+    "shutter_speed_sec": 0.0009582109501576297,
+    "shutter_speed_display": "1/1043秒",
+    "desired_effect": "freeze",
+    "blur_analysis": {
+      "shutter_speed_sec": 0.0009582109501576297,
+      "shutter_speed_fraction": "1/1043",
+      "subject_speed_mps": 3.1484067247244156,
+      "movement_on_sensor_mm": 0.012,
+      "movement_in_pixels": 2.0,
+      "blur_percentage": 0.03333333333333333,
+      "blur_level": "轻微模糊",
+      "angular_speed_rad_per_sec": 0.3578096689468446
+    },
+    "recommendations": [
+      "运动基本被冻结，有轻微模糊",
+      "慢速快门，确保相机稳定或使用三脚架"
+    ],
+    "technical_notes": [
+      "注意：快门速度 1044 慢于安全快门 1/35，可能需要图像稳定或三脚架",
+      "慢速快门可能需要较小光圈或低ISO避免过曝"
+    ]
+  },
+  "exposure": {
+    "scene_description": "architecture",
+    "light_condition": "indoor_day",
+    "light_description": "室内日光",
+    "target_ev": 10.0,
+    "scene_preset": null,
+    "subject_brightness": 0.18,
+    "exposure_options": [
+      {
+        "aperture": 4.0,
+        "shutter_speed": 0.125,
+        "shutter_display": "1/8",
+        "iso": 800,
+        "calculated_ev": 10.0,
+        "ev_diff": 0.0,
+        "quality_score": 72.25000000000001,
+        "quality_assessment": "中等 - 可用的曝光组合",
+        "recommendations": [
+          "高速快门，适合冻结快速运动"
+        ]
+      },
+      {
+        "aperture": 5.6,
+        "shutter_speed": 0.25,
+        "shutter_display": "1/4",
+        "iso": 800,
+        "calculated_ev": 9.970853654340484,
+        "ev_diff": -0.029146345659516015,
+        "quality_score": 71.512961784135,
+        "quality_assessment": "中等 - 可用的曝光组合",
+        "recommendations": [
+          "高速快门，适合冻结快速运动"
+        ]
+      },
+      {
+        "aperture": 2.8,
+        "shutter_speed": 0.5,
+        "shutter_display": "1/2",
+        "iso": 6400,
+        "calculated_ev": 9.970853654340484,
+        "ev_diff": -0.029146345659516015,
+        "quality_score": 58.893027351640576,
+        "quality_assessment": "较差 - 考虑其他组合",
+        "recommendations": [
+          "高ISO可能引入明显噪点，考虑后期降噪",
+          "高速快门，适合冻结快速运动"
+        ]
+      }
+    ],
+    "technical_notes": [
+      "光照条件: 室内日光 (EV10.0)",
+      "色温参考: 5500K"
+    ]
+  },
+  "shooting_parameters": {
+    "focal_length": 85,
+    "aperture": 1.8,
+    "shutter_speed": 0.004,
+    "iso": 100,
+    "ev": 9.661778097771988,
+    "white_balance": "auto",
+    "exposure_compensation": 0,
+    "metering_mode": "multi-segment",
+    "focus_mode": "auto"
+  },
+  "makernotes": {
+    "camera_make": "Canon",
+    "camera_model": "EOS R5",
+    "data_length": 51,
+    "data_preview": "53 4f 4e 59 00 00 01 02 00 03 03 01 00 64 00 00 00 55 00 12"
+  }
+}

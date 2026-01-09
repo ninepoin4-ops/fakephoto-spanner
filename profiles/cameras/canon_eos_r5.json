@@ -1,0 +1,84 @@
+{
+  "make": "Canon",
+  "model": "EOS R5",
+  "year": 2020,
+  "description": "佳能全画幅微单相机，4500万像素，8K视频",
+  "sensor": {
+    "width": 8192,
+    "height": 5464,
+    "megapixels": 45.0,
+    "cfa_pattern": "BGGR",
+    "bit_depth": 14,
+    "black_level": [512, 512, 512, 512],
+    "white_level": 16383,
+    "iso_range": [100, 51200],
+    "extended_iso_range": [50, 102400],
+    "dynamic_range": 14.6,
+    "sensor_type": "CMOS",
+    "sensor_size": "36x24mm"
+  },
+  "lens": {
+    "mount": "Canon RF",
+    "typical_lenses": [
+      "RF 24-70mm F2.8 L IS USM",
+      "RF 50mm F1.2 L USM",
+      "RF 70-200mm F2.8 L IS USM"
+    ]
+  },
+  "features": {
+    "in_body_stabilization": true,
+    "max_shutter_speed": "1/8000",
+    "max_fps": 20,
+    "video_8k": true,
+    "video_4k_120p": true,
+    "video_10bit": true,
+    "dual_card_slots": true,
+    "wifi": true,
+    "bluetooth": true,
+    "gps": false
+  },
+  "metadata_template": {
+    "unique_camera_model": "Canon EOS R5",
+    "localized_camera_model": "EOS R5",
+    "software": "EOS R5 Firmware 1.8.1",
+    "body_serial_number": "CANON123456",
+    "owner_name": "AI Generated",
+    "artist": "AI Imaging System",
+    "copyright": "Copyright 2026 AI Imaging Lab"
+  },
+  "makernotes_template": {
+    "header": "Canon",
+    "version": "0200",
+    "firmware": "1.8.1",
+    "quality": "RAW",
+    "white_balance": "Auto",
+    "focus_mode": "AI Servo AF",
+    "metering_mode": "Evaluative",
+    "drive_mode": "High-speed continuous",
+    "flash_mode": "Off",
+    "picture_style": "Standard",
+    "contrast": 0,
+    "saturation": 0,
+    "sharpness": 0,
+    "color_tone": 0
+  },
+  "exif_overrides": {
+    "ExposureProgram": 3,
+    "MeteringMode": 5,
+    "LightSource": 0,
+    "Flash": 16,
+    "SensingMethod": 2,
+    "FileSource": 3,
+    "SceneType": 1,
+    "CustomRendered": 0,
+    "ExposureMode": 0,
+    "WhiteBalance": 0,
+    "DigitalZoomRatio": 1,
+    "FocalLengthIn35mmFilm": 50,
+    "SceneCaptureType": 0,
+    "GainControl": 0,
+    "Contrast": 0,
+    "Saturation": 0,
+    "Sharpness": 0
+  }
+}

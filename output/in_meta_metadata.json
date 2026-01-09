@@ -1,0 +1,182 @@
+{
+  "generation_mode": "metadata_only",
+  "generation_timestamp": "2026-01-09T11:04:37.447676",
+  "image_analysis": {
+    "filename": "in.png",
+    "filesize": 211,
+    "analysis_time": "2026-01-09T11:04:37.447676",
+    "detected_scenes": [
+      "general"
+    ],
+    "inferred_light": "general",
+    "inferred_motion": "static"
+  },
+  "camera": {
+    "make": "SONY",
+    "model": "ILCE-7M4",
+    "year": 2021,
+    "sensor": {
+      "width": 7008,
+      "height": 4672,
+      "megapixels": 33.0,
+      "cfa_pattern": "RGGB",
+      "bit_depth": 14,
+      "black_level": [
+        512,
+        512,
+        512,
+        512
+      ],
+      "white_level": 16383,
+      "iso_range": [
+        100,
+        51200
+      ],
+      "dynamic_range": 15.5
+    },
+    "lens": {
+      "mount": "Sony E-mount",
+      "typical_lens": "FE 24-70mm F2.8 GM II"
+    },
+    "features": {
+      "in_body_stabilization": true,
+      "max_shutter_speed": 0.000125,
+      "max_fps": 10,
+      "video_4k": true
+    },
+    "metadata_template": {
+      "unique_camera_model": "ILCE-7M4",
+      "localized_camera_model": "α7 IV",
+      "software": "ILCE-7M4 v1.10"
+    }
+  },
+  "depth_of_field": {
+    "scene_type": "wildlife",
+    "scene_description": "野生动物摄影 - 长焦浅景深",
+    "focal_length_mm": 400,
+    "aperture_fnumber": 8.0,
+    "subject_distance_m": 15.591147598215601,
+    "depth_of_field_quality": "shallow",
+    "background_blur_intensity": "high",
+    "applications": [
+      "野生动物",
+      "鸟类",
+      "动物"
+    ],
+    "dof_calculation": {
+      "hyperfocal_distance": 667.0666666666667,
+      "near_limit": 15.24399521763751,
+      "far_limit": 15.95447988706811,
+      "total_dof": 0.7104846694305997,
+      "in_focus_range": [
+        15.24399521763751,
+        15.95447988706811
+      ],
+      "circle_of_confusion": 0.03
+    },
+    "recommendations": [
+      "景深有限，注意对焦准确性"
+    ]
+  },
+  "motion_blur": {
+    "motion_type": "moderate",
+    "motion_description": "中速运动（跑步、自行车）",
+    "subject_speed_mps": 5.1555633921719775,
+    "subject_distance_m": 15.591147598215601,
+    "shutter_speed_sec": 0.000125,
+    "shutter_speed_display": "1/8000秒",
+    "desired_effect": "freeze",
+    "blur_analysis": {
+      "shutter_speed_sec": 0.000125,
+      "shutter_speed_fraction": "1/8000",
+      "subject_speed_mps": 5.1555633921719775,
+      "movement_on_sensor_mm": 0.016533623839088116,
+      "movement_in_pixels": 2.7556039731813526,
+      "blur_percentage": 0.045926732886355875,
+      "blur_level": "轻微模糊",
+      "angular_speed_rad_per_sec": 0.3306724767817623
+    },
+    "recommendations": [
+      "运动基本被冻结，有轻微模糊",
+      "快门速度较慢，建议使用三脚架或图像稳定功能",
+      "慢速快门，确保相机稳定或使用三脚架"
+    ],
+    "technical_notes": [
+      "注意：快门速度 8000 慢于安全快门 1/400，可能需要图像稳定或三脚架",
+      "慢速快门可能需要较小光圈或低ISO避免过曝"
+    ]
+  },
+  "exposure": {
+    "scene_description": "wildlife",
+    "light_condition": "cloudy",
+    "light_description": "多云天气",
+    "target_ev": 13.0,
+    "scene_preset": null,
+    "subject_brightness": 0.18,
+    "exposure_options": [
+      {
+        "aperture": 16.0,
+        "shutter_speed": 0.125,
+        "shutter_display": "1/8",
+        "iso": 400,
+        "calculated_ev": 13.0,
+        "ev_diff": 0.0,
+        "quality_score": 64.60000000000001,
+        "quality_assessment": "一般 - 有改进空间",
+        "recommendations": [
+          "高速快门，适合冻结快速运动",
+          "小光圈可能引起衍射，画质可能下降"
+        ]
+      },
+      {
+        "aperture": 8.0,
+        "shutter_speed": 0.5,
+        "shutter_display": "1/2",
+        "iso": 6400,
+        "calculated_ev": 13.0,
+        "ev_diff": 0.0,
+        "quality_score": 54.740000000000016,
+        "quality_assessment": "较差 - 考虑其他组合",
+        "recommendations": [
+          "高ISO可能引入明显噪点，考虑后期降噪",
+          "高速快门，适合冻结快速运动"
+        ]
+      },
+      {
+        "aperture": 22.0,
+        "shutter_speed": 0.5,
+        "shutter_display": "1/2",
+        "iso": 800,
+        "calculated_ev": 12.918863237274595,
+        "ev_diff": -0.08113676272540538,
+        "quality_score": 53.3506731255618,
+        "quality_assessment": "较差 - 考虑其他组合",
+        "recommendations": [
+          "高速快门，适合冻结快速运动",
+          "小光圈可能引起衍射，画质可能下降"
+        ]
+      }
+    ],
+    "technical_notes": [
+      "光照条件: 多云天气 (EV13.0)",
+      "色温参考: 6500K"
+    ]
+  },
+  "shooting_parameters": {
+    "focal_length": 35,
+    "aperture": 8.0,
+    "shutter_speed": 0.004,
+    "iso": 100,
+    "ev": 13.965784284662087,
+    "white_balance": "auto",
+    "exposure_compensation": 0,
+    "metering_mode": "multi-segment",
+    "focus_mode": "auto"
+  },
+  "makernotes": {
+    "camera_make": "SONY",
+    "camera_model": "ILCE-7M4",
+    "data_length": 58,
+    "data_preview": "53 4f 4e 59 00 00 01 02 00 03 03 01 00 00 01 00 00 00 64 00"
+  }
+}

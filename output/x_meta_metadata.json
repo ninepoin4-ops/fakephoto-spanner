@@ -1,0 +1,184 @@
+{
+  "generation_mode": "metadata_only",
+  "generation_timestamp": "2026-01-09T10:56:02.515867",
+  "image_analysis": {
+    "filename": "x.jpg",
+    "filesize": 675,
+    "analysis_time": "2026-01-09T10:56:02.515867",
+    "detected_scenes": [
+      "general"
+    ],
+    "inferred_light": "general",
+    "inferred_motion": "static"
+  },
+  "camera": {
+    "make": "NIKON",
+    "model": "Z 7II",
+    "year": 2020,
+    "sensor": {
+      "width": 8256,
+      "height": 5504,
+      "megapixels": 45.7,
+      "cfa_pattern": "RGGB",
+      "bit_depth": 14,
+      "black_level": [
+        512,
+        512,
+        512,
+        512
+      ],
+      "white_level": 16383,
+      "iso_range": [
+        64,
+        25600
+      ],
+      "dynamic_range": 14.6
+    },
+    "lens": {
+      "mount": "Nikon Z",
+      "typical_lens": "NIKKOR Z 24-70mm f/2.8 S"
+    },
+    "features": {
+      "in_body_stabilization": true,
+      "max_shutter_speed": 0.000125,
+      "max_fps": 10,
+      "video_4k": true
+    },
+    "metadata_template": {
+      "unique_camera_model": "NIKON Z 7II",
+      "localized_camera_model": "Z 7II",
+      "software": "Z 7II C Firmware 1.50"
+    }
+  },
+  "depth_of_field": {
+    "scene_type": "night",
+    "scene_description": "夜景摄影 - 大光圈低光",
+    "focal_length_mm": 35,
+    "aperture_fnumber": 1.4,
+    "subject_distance_m": 4.837711083083867,
+    "depth_of_field_quality": "shallow",
+    "background_blur_intensity": "medium",
+    "applications": [
+      "夜景",
+      "低光",
+      "城市夜景"
+    ],
+    "dof_calculation": {
+      "hyperfocal_distance": 29.201666666666668,
+      "near_limit": 4.154442334381209,
+      "far_limit": 5.789970230238428,
+      "total_dof": 1.635527895857218,
+      "in_focus_range": [
+        4.154442334381209,
+        5.789970230238428
+      ],
+      "circle_of_confusion": 0.03
+    },
+    "recommendations": [
+      "景深有限，注意对焦准确性"
+    ]
+  },
+  "motion_blur": {
+    "motion_type": "slow",
+    "motion_description": "慢速运动（行走的人、流水）",
+    "subject_speed_mps": 1.6883719428602555,
+    "subject_distance_m": 4.837711083083867,
+    "shutter_speed_sec": 0.0009823924206561827,
+    "shutter_speed_display": "1/1017秒",
+    "desired_effect": "freeze",
+    "blur_analysis": {
+      "shutter_speed_sec": 0.0009823924206561827,
+      "shutter_speed_fraction": "1/1017",
+      "subject_speed_mps": 1.6883719428602555,
+      "movement_on_sensor_mm": 0.012,
+      "movement_in_pixels": 2.0,
+      "blur_percentage": 0.03333333333333333,
+      "blur_level": "轻微模糊",
+      "angular_speed_rad_per_sec": 0.3490022272648781
+    },
+    "recommendations": [
+      "运动基本被冻结，有轻微模糊",
+      "慢速快门，确保相机稳定或使用三脚架"
+    ],
+    "technical_notes": [
+      "注意：快门速度 1018 慢于安全快门 1/35，可能需要图像稳定或三脚架",
+      "慢速快门可能需要较小光圈或低ISO避免过曝"
+    ]
+  },
+  "exposure": {
+    "scene_description": "night",
+    "light_condition": "night_city",
+    "light_description": "城市夜景",
+    "target_ev": 5.0,
+    "scene_preset": "low_light",
+    "subject_brightness": 0.18,
+    "exposure_options": [
+      {
+        "aperture": 1.4,
+        "shutter_speed": 0.5,
+        "shutter_display": "1/2",
+        "iso": 800,
+        "calculated_ev": 4.970853654340483,
+        "ev_diff": -0.029146345659516903,
+        "quality_score": 55.92313611519355,
+        "quality_assessment": "较差 - 考虑其他组合",
+        "recommendations": [
+          "高速快门，适合冻结快速运动",
+          "大光圈提供浅景深，适合突出主体",
+          "暗光环境，考虑使用RAW格式以获得更大后期空间"
+        ]
+      },
+      {
+        "aperture": 2.0,
+        "shutter_speed": 2,
+        "shutter_display": "2.0",
+        "iso": 1600,
+        "calculated_ev": 5.0,
+        "ev_diff": 0.0,
+        "quality_score": 46.52900000000001,
+        "quality_assessment": "较差 - 考虑其他组合",
+        "recommendations": [
+          "高速快门，适合冻结快速运动",
+          "暗光环境，考虑使用RAW格式以获得更大后期空间"
+        ]
+      },
+      {
+        "aperture": 4.0,
+        "shutter_speed": 30,
+        "shutter_display": "30.0",
+        "iso": 6400,
+        "calculated_ev": 5.093109404391481,
+        "ev_diff": 0.0931094043914813,
+        "quality_score": 27.341473410435004,
+        "quality_assessment": "较差 - 考虑其他组合",
+        "recommendations": [
+          "高ISO可能引入明显噪点，考虑后期降噪",
+          "高速快门，适合冻结快速运动",
+          "暗光环境，考虑使用RAW格式以获得更大后期空间"
+        ]
+      }
+    ],
+    "technical_notes": [
+      "光照条件: 城市夜景 (EV5.0)",
+      "色温参考: 4000K",
+      "城市夜景有高光区域，注意曝光平衡"
+    ]
+  },
+  "shooting_parameters": {
+    "focal_length": 24,
+    "aperture": 8.0,
+    "shutter_speed": 0.004,
+    "iso": 100,
+    "ev": 13.965784284662087,
+    "white_balance": "auto",
+    "exposure_compensation": 0,
+    "metering_mode": "multi-segment",
+    "focus_mode": "auto"
+  },
+  "makernotes": {
+    "camera_make": "NIKON",
+    "camera_model": "Z 7II",
+    "data_length": 53,
+    "data_preview": "4e 49 4b 4f 4e 00 00 01 02 00 01 03 01 00 01 00 00 00 00 64"
+  }
+}

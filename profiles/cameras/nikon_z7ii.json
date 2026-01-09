@@ -1,0 +1,84 @@
+{
+  "make": "NIKON",
+  "model": "Z 7II",
+  "year": 2020,
+  "description": "尼康全画幅微单相机，4570万像素",
+  "sensor": {
+    "width": 8256,
+    "height": 5504,
+    "megapixels": 45.7,
+    "cfa_pattern": "RGGB",
+    "bit_depth": 14,
+    "black_level": [512, 512, 512, 512],
+    "white_level": 16383,
+    "iso_range": [64, 25600],
+    "extended_iso_range": [32, 102400],
+    "dynamic_range": 14.6,
+    "sensor_type": "BSI CMOS",
+    "sensor_size": "35.9x23.9mm"
+  },
+  "lens": {
+    "mount": "Nikon Z",
+    "typical_lenses": [
+      "NIKKOR Z 24-70mm f/2.8 S",
+      "NIKKOR Z 50mm f/1.8 S",
+      "NIKKOR Z 70-200mm f/2.8 VR S"
+    ]
+  },
+  "features": {
+    "in_body_stabilization": true,
+    "max_shutter_speed": "1/8000",
+    "max_fps": 10,
+    "video_4k": true,
+    "video_4k_60p": true,
+    "video_10bit": true,
+    "dual_card_slots": true,
+    "wifi": true,
+    "bluetooth": true,
+    "gps": false
+  },
+  "metadata_template": {
+    "unique_camera_model": "NIKON Z 7II",
+    "localized_camera_model": "Z 7II",
+    "software": "Z 7II C Firmware 1.50",
+    "body_serial_number": "3001234",
+    "owner_name": "AI Generated",
+    "artist": "AI Imaging System",
+    "copyright": "Copyright 2026 AI Imaging Lab"
+  },
+  "makernotes_template": {
+    "header": "NIKON",
+    "version": "0100",
+    "firmware": "1.50",
+    "quality": "RAW",
+    "white_balance": "Auto",
+    "focus_mode": "AF-C",
+    "metering_mode": "Matrix",
+    "drive_mode": "Continuous",
+    "flash_mode": "Off",
+    "picture_control": "Standard",
+    "contrast": 0,
+    "saturation": 0,
+    "sharpness": 0,
+    "hue": 0
+  },
+  "exif_overrides": {
+    "ExposureProgram": 3,
+    "MeteringMode": 5,
+    "LightSource": 0,
+    "Flash": 16,
+    "SensingMethod": 2,
+    "FileSource": 3,
+    "SceneType": 1,
+    "CustomRendered": 0,
+    "ExposureMode": 0,
+    "WhiteBalance": 0,
+    "DigitalZoomRatio": 1,
+    "FocalLengthIn35mmFilm": 85,
+    "SceneCaptureType": 0,
+    "GainControl": 0,
+    "Contrast": 0,
+    "Saturation": 0,
+    "Sharpness": 0
+  }
+}

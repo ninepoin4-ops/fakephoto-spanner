@@ -1,0 +1,208 @@
+{
+  "generation_mode": "auto",
+  "generation_timestamp": "2026-01-09T10:02:06.926630",
+  "image_analysis": {
+    "filename": "tmp092g4spk.jpg",
+    "filesize": 14573,
+    "analysis_time": "2026-01-09T10:02:06.926630",
+    "detected_scenes": [
+      "general"
+    ],
+    "inferred_light": "general",
+    "inferred_motion": "static"
+  },
+  "camera": {
+    "make": "Canon",
+    "model": "EOS R6",
+    "year": 2020,
+    "sensor": {
+      "width": 5472,
+      "height": 3648,
+      "megapixels": 20.1,
+      "cfa_pattern": "BGGR",
+      "bit_depth": 14,
+      "black_level": [
+        512,
+        512,
+        512,
+        512
+      ],
+      "white_level": 16383,
+      "iso_range": [
+        100,
+        102400
+      ],
+      "dynamic_range": 14.3
+    },
+    "lens": {
+      "mount": "Canon RF",
+      "typical_lens": "RF 24-105mm F4 L IS USM"
+    },
+    "features": {
+      "in_body_stabilization": true,
+      "max_shutter_speed": 0.000125,
+      "max_fps": 20,
+      "video_4k": true
+    },
+    "metadata_template": {
+      "unique_camera_model": "Canon EOS R6",
+      "localized_camera_model": "EOS R6",
+      "software": "EOS R6 Firmware 1.8.1"
+    },
+    "id": "canon_eos_r6"
+  },
+  "depth_of_field": {
+    "scene_type": "landscape",
+    "scene_description": "风景摄影 - 大景深保持全景清晰",
+    "focal_length_mm": 35,
+    "aperture_fnumber": 22.0,
+    "subject_distance_m": 8.06197200025974,
+    "depth_of_field_quality": "deep",
+    "background_blur_intensity": "none",
+    "applications": [
+      "风景",
+      "建筑",
+      "城市景观"
+    ],
+    "dof_calculation": {
+      "hyperfocal_distance": 1.8910606060606063,
+      "near_limit": 1.5371675272714258,
+      "far_limit": -2.4846639198975438,
+      "total_dof": -4.021831447168969,
+      "in_focus_range": [
+        1.5371675272714258,
+        -2.4846639198975438
+      ],
+      "circle_of_confusion": 0.03
+    },
+    "recommendations": [
+      "考虑使用更小的光圈（f/11-f/16）以获得更大景深",
+      "景深有限，注意对焦准确性"
+    ]
+  },
+  "motion_blur": {
+    "motion_type": "slow",
+    "motion_description": "慢速运动（行走的人、流水）",
+    "subject_speed_mps": 1.08835143183572,
+    "subject_distance_m": 8.06197200025974,
+    "shutter_speed_sec": 0.0025397170481423724,
+    "shutter_speed_display": "1/393秒",
+    "desired_effect": "freeze",
+    "blur_analysis": {
+      "shutter_speed_sec": 0.0025397170481423724,
+      "shutter_speed_fraction": "1/393",
+      "subject_speed_mps": 1.08835143183572,
+      "movement_on_sensor_mm": 0.012,
+      "movement_in_pixels": 2.0,
+      "blur_percentage": 0.03333333333333333,
+      "blur_level": "轻微模糊",
+      "angular_speed_rad_per_sec": 0.13499816568460615
+    },
+    "recommendations": [
+      "运动基本被冻结，有轻微模糊",
+      "慢速快门，确保相机稳定或使用三脚架"
+    ],
+    "technical_notes": [
+      "注意：快门速度 394 慢于安全快门 1/35，可能需要图像稳定或三脚架",
+      "高速快门可能需要较大光圈或较高ISO以保证曝光"
+    ]
+  },
+  "exposure": {
+    "scene_description": "landscape",
+    "light_condition": "cloudy",
+    "light_description": "多云天气",
+    "target_ev": 13.0,
+    "scene_preset": "landscape_deep_dof",
+    "subject_brightness": 0.18,
+    "exposure_options": [
+      {
+        "aperture": 11.0,
+        "shutter_speed": 0.016666666666666666,
+        "shutter_display": "1/60",
+        "iso": 100,
+        "calculated_ev": 12.825753832883112,
+        "ev_diff": -0.17424616711688756,
+        "quality_score": 73.4308824060108,
+        "quality_assessment": "中等 - 可用的曝光组合",
+        "recommendations": [
+          "低ISO提供最佳画质",
+          "高速快门，适合冻结快速运动"
+        ]
+      },
+      {
+        "aperture": 8.0,
+        "shutter_speed": 0.03333333333333333,
+        "shutter_display": "1/30",
+        "iso": 400,
+        "calculated_ev": 12.906890595608518,
+        "ev_diff": -0.09310940439148219,
+        "quality_score": 64.30385626153438,
+        "quality_assessment": "一般 - 有改进空间",
+        "recommendations": [
+          "高速快门，适合冻结快速运动"
+        ]
+      },
+      {
+        "aperture": 16.0,
+        "shutter_speed": 0.06666666666666667,
+        "shutter_display": "1/15",
+        "iso": 200,
+        "calculated_ev": 12.906890595608518,
+        "ev_diff": -0.09310940439148219,
+        "quality_score": 53.1205769117023,
+        "quality_assessment": "较差 - 考虑其他组合",
+        "recommendations": [
+          "低ISO提供最佳画质",
+          "高速快门，适合冻结快速运动",
+          "小光圈可能引起衍射，画质可能下降"
+        ]
+      }
+    ],
+    "technical_notes": [
+      "光照条件: 多云天气 (EV13.0)",
+      "色温参考: 6500K"
+    ]
+  },
+  "shooting_parameters": {
+    "focal_length": 35,
+    "aperture": 22.0,
+    "shutter_speed": 0.0025397170481423724,
+    "iso": 100,
+    "ev": 17.539979747766264,
+    "white_balance": "auto",
+    "exposure_compensation": 0,
+    "metering_mode": "multi-segment",
+    "focus_mode": "auto"
+  },
+  "makernotes": {
+    "camera_make": "Canon",
+    "camera_model": "EOS R6",
+    "data_length": 631,
+    "data_preview": "53 4f 4e 59 00 00 01 02 00 03 03 01 00 64 00 00 00 23 00 dc"
+  },
+  "ai_generation_info": {
+    "ai_model": "Stable Diffusion 3.0",
+    "ai_version": "3.0",
+    "generation_date": "2026-01-09T10:02:06.926630",
+    "prompt": "AI generated image",
+    "seed": 3543352612,
+    "steps": 50,
+    "cfg_scale": 7.5,
+    "sampler": "DPM++ 2M Karras",
+    "width": 1024,
+    "height": 1024,
+    "guidance_rescale": 0.7,
+    "clip_skip": 2,
+    "hires_upscale": 1.5,
+    "hires_steps": 20,
+    "denoising_strength": 0.7,
+    "note": "This image was AI-generated and converted to simulated RAW format.",
+    "source_analysis": {
+      "detected_scenes": [
+        "general"
+      ],
+      "inferred_light": "general",
+      "inferred_motion": "static"
+    }
+  }
+}

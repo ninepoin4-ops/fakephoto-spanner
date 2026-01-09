@@ -1,0 +1,22 @@
+{
+  "header": "534f4e5900",
+  "version": 256,
+  "quality": 2,
+  "white_balance": 2,
+  "focus_mode": 3,
+  "metering_mode": 3,
+  "drive_mode": 1,
+  "flash_mode": 0,
+  "picture_effect": 0,
+  "creative_style": 1,
+  "contrast": 0,
+  "saturation": 0,
+  "sharpness": 0,
+  "iso": 100,
+  "exposure_compensation": 0,
+  "focal_length": 50,
+  "aperture": 18,
+  "shutter_speed": 125,
+  "serial_number": "1234567890",
+  "firmware_version": "1.00"
+}

@@ -1,0 +1,18 @@
+{
+  "ai_model": "Stable Diffusion 3.0",
+  "ai_version": "3.0",
+  "generation_date": "2026-01-09T09:27:54.287895",
+  "prompt": "",
+  "seed": 1750764564,
+  "steps": 50,
+  "cfg_scale": 7.5,
+  "sampler": "DPM++ 2M Karras",
+  "width": 1024,
+  "height": 1024,
+  "guidance_rescale": 0.7,
+  "clip_skip": 2,
+  "hires_upscale": 1.5,
+  "hires_steps": 20,
+  "denoising_strength": 0.7,
+  "note": "This image was AI-generated and converted to simulated RAW format."
+}
