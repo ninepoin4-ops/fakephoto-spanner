@@ -229,7 +229,7 @@ is strictly prohibited without written permission from the author.
 
 For commercial licensing, please contact: ninepoin4@gmail.com
 -如需商业授权，请联系：ninepoin4@gmail.com/微信：ly2336520586
-
+![alt text](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-lightgrey.svg)
 ## 贡献
 
 欢迎提交Issue和Pull Request！
@@ -243,9 +243,9 @@ For commercial licensing, please contact: ninepoin4@gmail.com
 ## 技术支持
 
 如有问题或建议，请：
-1. 查看 [Wiki](https://github.com/yourusername/ai2dng/wiki)
-2. 提交 [Issue](https://github.com/yourusername/ai2dng/issues)
-3. 发送邮件至 ai@example.com
+1. 查看 
+2. 提交
+3. 发送邮件至 ninepoin4@gmail.com
 
 ---
 
