@@ -234,11 +234,6 @@ For commercial licensing, please contact: ninepoin4@gmail.com
 
 欢迎提交Issue和Pull Request！
 
-1. Fork本项目
-2. 创建功能分支 (`git checkout -b feature/AmazingFeature`)
-3. 提交更改 (`git commit -m 'Add some AmazingFeature'`)
-4. 推送到分支 (`git push origin feature/AmazingFeature`)
-5. 打开Pull Request
 
 ## 技术支持
 
