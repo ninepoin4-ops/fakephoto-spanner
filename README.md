@@ -243,8 +243,8 @@ For commercial licensing, please contact: ninepoin4@gmail.com
 ## 技术支持
 
 如有问题或建议，请：
-1. 查看 
-2. 提交
+1. 查看文档
+2. 提交issues
 3. 发送邮件至 ninepoin4@gmail.com
 
 ---
