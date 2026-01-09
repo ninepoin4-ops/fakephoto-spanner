@@ -223,11 +223,12 @@ This software is free to use for personal, non-commercial purposes only.
 Any commercial use (including but not limited to selling the software, 
 using it in a commercial product, or using it for business operations) 
 is strictly prohibited without written permission from the author.
-未经作者书面许可，严禁任何商业用途（包括但不限于销售软件、
+
+-未经作者书面许可，严禁任何商业用途（包括但不限于销售软件、
 在商业产品中使用或用于商业运营）。
 
 For commercial licensing, please contact: ninepoin4@gmail.com
-如需商业授权，请联系：ninepoin4@gmail.com/微信：ly2336520586
+-如需商业授权，请联系：ninepoin4@gmail.com/微信：ly2336520586
 
 ## 贡献
 
