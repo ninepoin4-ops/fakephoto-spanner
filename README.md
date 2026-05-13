@@ -2,7 +2,8 @@
 
 将AI生成的超拟真图片转换为带有各种镜头参数的RAW或jpg图片（自定义数据），制造"假的真图片"。
 
-<img width="937" height="874" alt="python exe_20260109_132604" src="https://github.com/user-attachments/assets/2af89b5e-de3c-4d3d-a2d9-f89878b6539b" />
+<img width="640" alt="python exe_20260513_141936" src="https://github.com/user-attachments/assets/ac555066-5b80-4984-9696-2dddb6b4e292" />
+
 
 ## 功能特性
 
