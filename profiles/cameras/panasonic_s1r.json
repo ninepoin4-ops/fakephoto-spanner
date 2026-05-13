@@ -1,0 +1,85 @@
+{
+  "make": "Panasonic",
+  "model": "DC-S1R",
+  "year": 2019,
+  "description": "松下全画幅微单相机，4730万像素，高分辨率拍摄",
+  "sensor": {
+    "width": 8368,
+    "height": 5584,
+    "megapixels": 47.3,
+    "cfa_pattern": "RGGB",
+    "bit_depth": 14,
+    "black_level": [512, 512, 512, 512],
+    "white_level": 16383,
+    "iso_range": [100, 25600],
+    "extended_iso_range": [50, 51200],
+    "dynamic_range": 14.8,
+    "sensor_type": "CMOS",
+    "sensor_size": "35.6x23.8mm",
+    "read_noise_base": 2.2,
+    "shot_noise_factor": 0.010
+  },
+  "lens": {
+    "mount": "Leica L",
+    "typical_lenses": [
+      "LUMIX S PRO 24-70mm F2.8",
+      "LUMIX S 50mm F1.4",
+      "LUMIX S PRO 70-200mm F2.8 OIS"
+    ]
+  },
+  "features": {
+    "in_body_stabilization": true,
+    "max_shutter_speed": "1/8000",
+    "max_fps": 9,
+    "video_4k": true,
+    "video_4k_60p": true,
+    "video_10bit": true,
+    "dual_card_slots": true,
+    "wifi": true,
+    "bluetooth": true,
+    "gps": false
+  },
+  "metadata_template": {
+    "unique_camera_model": "Panasonic DC-S1R",
+    "localized_camera_model": "LUMIX S1R",
+    "software": "DC-S1R Firmware 2.0",
+    "body_serial_number": "S1R1234567",
+    "owner_name": "AI Generated",
+    "artist": "AI Imaging System",
+    "copyright": "Copyright 2026 AI Imaging Lab"
+  },
+  "makernotes_template": {
+    "header": "Panasonic",
+    "version": "0100",
+    "firmware": "2.0",
+    "quality": "RAW",
+    "white_balance": "Auto",
+    "focus_mode": "AF-C",
+    "metering_mode": "Multiple",
+    "drive_mode": "Single",
+    "flash_mode": "Off",
+    "contrast": 0,
+    "saturation": 0,
+    "sharpness": 0,
+    "noise_reduction": 0
+  },
+  "exif_overrides": {
+    "ExposureProgram": 3,
+    "MeteringMode": 5,
+    "LightSource": 0,
+    "Flash": 16,
+    "SensingMethod": 2,
+    "FileSource": 3,
+    "SceneType": 1,
+    "CustomRendered": 0,
+    "ExposureMode": 0,
+    "WhiteBalance": 0,
+    "DigitalZoomRatio": 1,
+    "FocalLengthIn35mmFilm": 50,
+    "SceneCaptureType": 0,
+    "GainControl": 0,
+    "Contrast": 0,
+    "Saturation": 0,
+    "Sharpness": 0
+  }
+}

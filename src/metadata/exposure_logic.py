@@ -465,6 +465,12 @@ class ExposureLogicGenerator:
 
     def __init__(self):
         self.calculator = ExposureCalculator()
+        self._random_seed: Optional[int] = None
+
+    def set_seed(self, seed: int):
+        """设置随机种子使结果可复现"""
+        self._random_seed = seed
+        random.seed(seed)
 
     def detect_light_condition(
         self,

@@ -115,27 +115,6 @@ GENERIC_MAKERNOTES_TEMPLATES = {
     }
 }
 
-# AI生成信息模板
-AI_GENERATION_TEMPLATE = {
-    'ai_model': 'Stable Diffusion 3.0',
-    'ai_version': '3.0',
-    'generation_date': '',
-    'prompt': '',
-    'negative_prompt': '',
-    'seed': 0,
-    'steps': 50,
-    'cfg_scale': 7.5,
-    'sampler': 'DPM++ 2M Karras',
-    'width': 1024,
-    'height': 1024,
-    'guidance_rescale': 0.7,
-    'clip_skip': 2,
-    'hires_upscale': 1.5,
-    'hires_steps': 20,
-    'denoising_strength': 0.7
-}
-
-
 class MakerNotesGenerator:
     """MakerNotes生成器"""
 
@@ -147,8 +126,6 @@ class MakerNotesGenerator:
         camera_make: str,
         camera_model: Optional[str] = None,
         shooting_params: Optional[Dict[str, Any]] = None,
-        ai_generation_info: Optional[Dict[str, Any]] = None,
-        include_ai_info: bool = True
     ) -> bytes:
         """
         生成MakerNotes数据
@@ -177,11 +154,6 @@ class MakerNotesGenerator:
         # 设置相机型号
         if camera_model:
             template['camera_model'] = camera_model.encode('utf-8')
-
-        # 生成AI信息
-        if include_ai_info:
-            ai_data = self._generate_ai_info(ai_generation_info)
-            template['ai_generation_info'] = ai_data
 
         # 序列化为二进制
         makernotes_bytes = self._serialize_makernotes(template, camera_make)
@@ -231,24 +203,6 @@ class MakerNotesGenerator:
                 converted['white_balance'] = wb_map.get(wb.lower(), 0)
 
         return converted
-
-    def _generate_ai_info(self, user_info: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
-        """生成AI生成信息"""
-        ai_info = AI_GENERATION_TEMPLATE.copy()
-
-        # 更新用户提供的信息
-        if user_info:
-            ai_info.update(user_info)
-
-        # 设置生成日期
-        if 'generation_date' not in ai_info or not ai_info['generation_date']:
-            ai_info['generation_date'] = datetime.now().isoformat()
-
-        # 生成随机种子（如果未提供）
-        if 'seed' not in ai_info or ai_info['seed'] == 0:
-            ai_info['seed'] = random.randint(1, 2**32 - 1)
-
-        return ai_info
 
     def _serialize_makernotes(
         self,
@@ -332,15 +286,7 @@ class MakerNotesGenerator:
         parts.append(struct.pack('<B', len(firmware)))
         parts.append(firmware)
 
-        # 6. AI生成信息（如果有）
-        if 'ai_generation_info' in template:
-            ai_info = template['ai_generation_info']
-            ai_json = json.dumps(ai_info, ensure_ascii=False).encode('utf-8')
-            parts.append(b'AIINFO')
-            parts.append(struct.pack('<I', len(ai_json)))
-            parts.append(ai_json)
-
-        # 7. 相机型号（如果有）
+        # 6. 相机型号（如果有）
         if 'camera_model' in template:
             model = template['camera_model']
             parts.append(b'MODEL')
@@ -382,19 +328,6 @@ class MakerNotesGenerator:
                     version = struct.unpack('<H', data[header_end+1:header_end+3])[0]
                     result['parsed_data']['version'] = f"0x{version:04X}"
 
-            # 查找AI信息
-            if b'AIINFO' in data:
-                ai_start = data.find(b'AIINFO') + 6
-                if ai_start + 4 < len(data):
-                    ai_length = struct.unpack('<I', data[ai_start:ai_start+4])[0]
-                    if ai_start + 4 + ai_length <= len(data):
-                        ai_json = data[ai_start+4:ai_start+4+ai_length]
-                        try:
-                            ai_info = json.loads(ai_json.decode('utf-8'))
-                            result['parsed_data']['ai_generation_info'] = ai_info
-                        except:
-                            result['parsed_data']['ai_generation_info'] = '无法解析'
-
         except Exception as e:
             result['parse_error'] = str(e)
 
@@ -421,43 +354,11 @@ class MakerNotesGenerator:
             camera_make=camera_make,
             camera_model=camera_model,
             shooting_params=shooting_params,
-            ai_generation_info=None,  # 不在相机配置中包含AI信息
-            include_ai_info=False
         )
 
         return makernotes
 
-    def create_ai_makernotes(
-        self,
-        ai_model: str = "Stable Diffusion 3.0",
-        prompt: str = "",
-        seed: Optional[int] = None,
-        steps: int = 50,
-        cfg_scale: float = 7.5,
-        width: int = 1024,
-        height: int = 1024
-    ) -> Dict[str, Any]:
-        """创建专门的AI生成MakerNotes信息"""
-        ai_info = {
-            'ai_model': ai_model,
-            'ai_version': '3.0',
-            'generation_date': datetime.now().isoformat(),
-            'prompt': prompt[:500],  # 限制长度
-            'seed': seed or random.randint(1, 2**32 - 1),
-            'steps': steps,
-            'cfg_scale': cfg_scale,
-            'sampler': 'DPM++ 2M Karras',
-            'width': width,
-            'height': height,
-            'guidance_rescale': 0.7,
-            'clip_skip': 2,
-            'hires_upscale': 1.5,
-            'hires_steps': 20,
-            'denoising_strength': 0.7,
-            'note': 'This image was AI-generated and converted to simulated RAW format.'
-        }
 
-        return ai_info
 
 
 def test_makernotes_generator():
@@ -483,18 +384,12 @@ def test_makernotes_generator():
         'exposure_compensation': 0
     }
 
-    ai_info = generator.create_ai_makernotes(
-        prompt="A beautiful landscape at sunset, photorealistic",
-        seed=1234567890
-    )
-
     print("1. 生成不同品牌的MakerNotes:")
     for make, model in test_cameras:
         makernotes = generator.generate_makernotes(
             camera_make=make,
             camera_model=model,
             shooting_params=shooting_params,
-            ai_generation_info=ai_info
         )
         print(f"   {make} {model}: {len(makernotes)} 字节")
         print(f"     头部: {makernotes[:10].hex(' ')}...")
@@ -502,8 +397,6 @@ def test_makernotes_generator():
         # 测试解析
         parsed = generator.parse_makernotes(makernotes, make)
         print(f"     解析: 头部匹配={parsed.get('header_match', False)}")
-        if 'ai_generation_info' in parsed.get('parsed_data', {}):
-            print(f"     包含AI信息: 模型={parsed['parsed_data']['ai_generation_info'].get('ai_model', '未知')}")
 
     print("\n2. 测试相机配置文件生成:")
     # 加载相机配置文件
@@ -527,24 +420,7 @@ def test_makernotes_generator():
     )
     print(f"   从配置文件生成: {len(makernotes_from_profile)} 字节")
 
-    print("\n3. AI信息生成测试:")
-    ai_info_detailed = generator.create_ai_makernotes(
-        ai_model="Midjourney v6",
-        prompt="A futuristic city with flying cars, cyberpunk style, neon lights, 8k resolution",
-        seed=987654321,
-        steps=75,
-        cfg_scale=8.0,
-        width=2048,
-        height=1152
-    )
-
-    print(f"   AI模型: {ai_info_detailed['ai_model']}")
-    print(f"   提示词长度: {len(ai_info_detailed['prompt'])} 字符")
-    print(f"   种子: {ai_info_detailed['seed']}")
-    print(f"   步骤: {ai_info_detailed['steps']}")
-    print(f"   尺寸: {ai_info_detailed['width']}x{ai_info_detailed['height']}")
-
-    print("\n4. MakerNotes结构分析:")
+    print("\n3. MakerNotes结构分析:")
     # 生成示例并分析
     example = generator.generate_makernotes('SONY', 'ILCE-7M4', shooting_params)
     print(f"   示例大小: {len(example)} 字节")
@@ -556,13 +432,7 @@ def test_makernotes_generator():
     else:
         print("   ✗ 头部标识符不正确")
 
-    # 检查AI信息
-    if b'AIINFO' in example:
-        print("   ✓ 包含AI信息标记")
-    else:
-        print("   ✗ 未找到AI信息标记")
-
-    print("\n5. 错误处理测试:")
+    print("\n4. 错误处理测试:")
     try:
         # 测试无效输入
         invalid = generator.generate_makernotes('UNKNOWN', None, None)
@@ -597,14 +467,6 @@ def create_makernotes_templates():
             json.dump(serializable, f, indent=2, ensure_ascii=False)
 
         print(f"已创建模板: {file_path}")
-
-    # 创建AI信息模板
-    ai_template = generator.create_ai_makernotes()
-    ai_template_path = os.path.join(template_dir, "ai_generation_template.json")
-    with open(ai_template_path, 'w', encoding='utf-8') as f:
-        json.dump(ai_template, f, indent=2, ensure_ascii=False)
-
-    print(f"已创建AI模板: {ai_template_path}")
 
     return template_dir
 

@@ -11,11 +11,11 @@ from typing import Dict, List, Tuple, Optional
 import numpy as np
 from PIL import Image
 
-# 添加项目根目录到路径
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
+# 添加 src 目录到路径以支持直接运行测试
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'src'))
 
-from src.converters.linear_dng import create_linear_dng
-from src.main.converter import AIToDNGConverter
+from converters.linear_dng import create_linear_dng
+from main.converter import AIToDNGConverter
 
 
 class DNGValidator:

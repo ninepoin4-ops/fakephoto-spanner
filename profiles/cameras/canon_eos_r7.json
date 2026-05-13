@@ -1,0 +1,86 @@
+{
+  "make": "Canon",
+  "model": "EOS R7",
+  "year": 2022,
+  "description": "佳能APS-C画幅微单相机，3250万像素，高速连拍",
+  "sensor": {
+    "width": 6960,
+    "height": 4640,
+    "megapixels": 32.5,
+    "cfa_pattern": "BGGR",
+    "bit_depth": 14,
+    "black_level": [512, 512, 512, 512],
+    "white_level": 16383,
+    "iso_range": [100, 32000],
+    "extended_iso_range": [50, 51200],
+    "dynamic_range": 14.0,
+    "sensor_type": "CMOS",
+    "sensor_size": "22.3x14.8mm",
+    "read_noise_base": 1.9,
+    "shot_noise_factor": 0.010
+  },
+  "lens": {
+    "mount": "Canon RF",
+    "typical_lenses": [
+      "RF-S 18-150mm F3.5-6.3 IS STM",
+      "RF 50mm F1.8 STM",
+      "RF-S 55-210mm F5-7.1 IS STM"
+    ]
+  },
+  "features": {
+    "in_body_stabilization": true,
+    "max_shutter_speed": "1/8000",
+    "max_fps": 30,
+    "video_4k": true,
+    "video_4k_60p": true,
+    "video_10bit": true,
+    "dual_card_slots": true,
+    "wifi": true,
+    "bluetooth": true,
+    "gps": false
+  },
+  "metadata_template": {
+    "unique_camera_model": "Canon EOS R7",
+    "localized_camera_model": "EOS R7",
+    "software": "EOS R7 Firmware 1.8.0",
+    "body_serial_number": "R7S0012345",
+    "owner_name": "AI Generated",
+    "artist": "AI Imaging System",
+    "copyright": "Copyright 2026 AI Imaging Lab"
+  },
+  "makernotes_template": {
+    "header": "Canon",
+    "version": "0200",
+    "firmware": "1.8.0",
+    "quality": "RAW",
+    "white_balance": "Auto",
+    "focus_mode": "AI Servo AF",
+    "metering_mode": "Evaluative",
+    "drive_mode": "High-speed continuous",
+    "flash_mode": "Off",
+    "picture_style": "Standard",
+    "contrast": 0,
+    "saturation": 0,
+    "sharpness": 0,
+    "color_tone": 0
+  },
+  "exif_overrides": {
+    "ExposureProgram": 3,
+    "MeteringMode": 5,
+    "LightSource": 0,
+    "Flash": 16,
+    "SensingMethod": 2,
+    "FileSource": 3,
+    "SceneType": 1,
+    "CustomRendered": 0,
+    "ExposureMode": 0,
+    "WhiteBalance": 0,
+    "DigitalZoomRatio": 1,
+    "FocalLengthIn35mmFilm": 50,
+    "SceneCaptureType": 0,
+    "GainControl": 0,
+    "Contrast": 0,
+    "Saturation": 0,
+    "Sharpness": 0
+  }
+}

@@ -5,9 +5,11 @@
 
 import json
 import os
-from typing import Dict, List, Optional, Any
-from datetime import datetime
+import glob
 import random
+import string
+from typing import Dict, List, Optional, Any, Tuple
+from datetime import datetime
 
 # 相机数据库
 CAMERA_DATABASE = {
@@ -581,15 +583,21 @@ SCENE_PRESETS = {
 }
 
 
+# 默认相机噪声参数（当 JSON 配置未提供时使用）
+DEFAULT_READ_NOISE = 2.0
+DEFAULT_SHOT_NOISE_FACTOR = 0.01
+
+
 class CameraDatabase:
     """相机数据库管理类"""
 
-    def __init__(self, database_path: Optional[str] = None):
+    def __init__(self, database_path: Optional[str] = None, profiles_dir: Optional[str] = None):
         """
         初始化相机数据库
 
         参数:
             database_path: 外部数据库文件路径（JSON格式）
+            profiles_dir: 相机配置文件目录，自动加载该目录下所有 JSON 文件
         """
         self.cameras = CAMERA_DATABASE.copy()
         self.lenses = LENS_DATABASE.copy()
@@ -597,6 +605,33 @@ class CameraDatabase:
 
         if database_path and os.path.exists(database_path):
             self.load_external_database(database_path)
+
+        # 自动加载 JSON 相机配置文件
+        if profiles_dir is None:
+            # 默认从项目 profiles/cameras 目录加载
+            base_dir = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+            profiles_dir = os.path.join(base_dir, 'profiles', 'cameras')
+
+        if os.path.exists(profiles_dir):
+            self._load_camera_profiles(profiles_dir)
+
+    def _load_camera_profiles(self, profiles_dir: str):
+        """从 JSON 配置目录加载所有相机配置文件"""
+        json_files = glob.glob(os.path.join(profiles_dir, '*.json'))
+        loaded_count = 0
+        for json_path in json_files:
+            try:
+                with open(json_path, 'r', encoding='utf-8') as f:
+                    camera_data = json.load(f)
+                # 使用文件名（不含扩展名）作为相机 ID
+                camera_id = os.path.splitext(os.path.basename(json_path))[0]
+                # JSON 配置覆盖/补充硬编码数据库
+                self.cameras[camera_id] = camera_data
+                loaded_count += 1
+            except Exception as e:
+                print(f"警告: 加载相机配置 {json_path} 失败: {e}")
+        if loaded_count > 0:
+            print(f"已加载 {loaded_count} 个相机配置文件")
 
     def load_external_database(self, path: str):
         """加载外部数据库文件"""
@@ -614,6 +649,39 @@ class CameraDatabase:
             print(f"已加载外部数据库: {path}")
         except Exception as e:
             print(f"加载外部数据库失败: {e}")
+
+    def get_camera_noise_params(self, camera_id: str) -> Dict[str, float]:
+        """
+        获取指定相机的传感器噪声参数
+
+        参数:
+            camera_id: 相机 ID（如 'sony_a7iv'）
+
+        返回:
+            {'read_noise': float, 'shot_noise_factor': float}
+        """
+        camera = self.cameras.get(camera_id, {})
+        sensor = camera.get('sensor', {})
+        return {
+            'read_noise': sensor.get('read_noise_base', DEFAULT_READ_NOISE),
+            'shot_noise_factor': sensor.get('shot_noise_factor', DEFAULT_SHOT_NOISE_FACTOR),
+        }
+
+    def get_camera_noise_params_from_make(self, camera_data: Dict[str, Any]) -> Dict[str, float]:
+        """
+        从相机数据字典中提取噪声参数
+
+        参数:
+            camera_data: 相机数据字典（get_camera / get_random_camera 返回值）
+
+        返回:
+            {'read_noise': float, 'shot_noise_factor': float}
+        """
+        sensor = camera_data.get('sensor', {})
+        return {
+            'read_noise': sensor.get('read_noise_base', DEFAULT_READ_NOISE),
+            'shot_noise_factor': sensor.get('shot_noise_factor', DEFAULT_SHOT_NOISE_FACTOR),
+        }
 
     def get_camera(self, camera_id: str) -> Optional[Dict[str, Any]]:
         """根据ID获取相机信息"""
@@ -739,6 +807,45 @@ class CameraDatabase:
         }
 
         return metadata
+
+    def generate_realistic_serial(self, make: str, camera_id: Optional[str] = None) -> str:
+        """
+        根据品牌生成符合真实格式的机身序列号
+
+        各品牌序列号格式:
+          Sony:    S + 7位数字 (S1234567)
+          Canon:   0 + 10位数字 (01234567890)
+          Nikon:   3 + 7位数字 (31234567)
+          Fujifilm: 1 + 8位数字 + A (112345678A)
+          Panasonic: X + 8位数字 (X12345678)
+          Olympus:  B + 9位数字 (B123456789)
+          Leica:    4 + 7位数字 (41234567)
+          其他:    8位随机大写字母+数字
+        """
+        rng = random.Random()
+        if camera_id:
+            rng = random.Random(hash(camera_id) & 0xFFFFFFFF)
+        make_upper = make.upper()
+
+        if make_upper in ('SONY', 'S'):
+            return f"S{rng.randint(1000000, 9999999)}"
+        elif make_upper in ('CANON', 'C'):
+            return f"0{rng.randint(1000000000, 9999999999)}"
+        elif make_upper in ('NIKON', 'N'):
+            return f"3{rng.randint(1000000, 9999999)}"
+        elif make_upper in ('FUJIFILM', 'FUJI', 'F'):
+            return f"1{rng.randint(10000000, 99999999)}A"
+        elif make_upper in ('PANASONIC', 'P'):
+            return f"X{rng.randint(10000000, 99999999)}"
+        elif make_upper in ('OLYMPUS', 'O'):
+            return f"B{rng.randint(100000000, 999999999)}"
+        elif make_upper in ('LEICA', 'L'):
+            return f"4{rng.randint(1000000, 9999999)}"
+        elif make_upper in ('PENTAX',):
+            return f"P{rng.randint(10000000, 99999999)}"
+        else:
+            chars = string.ascii_uppercase + string.digits
+            return ''.join(rng.choice(chars) for _ in range(10))
 
     def save_to_file(self, path: str):
         """保存数据库到文件"""

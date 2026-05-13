@@ -10,8 +10,10 @@ import argparse
 from typing import Optional, List, Dict, Any
 import tempfile
 
-# 添加项目根目录到路径
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
+# 确保 src 目录在导入路径中（同时支持直接运行和 pip install）
+_src_path = os.path.join(os.path.dirname(__file__), '..')
+if _src_path not in sys.path:
+    sys.path.insert(0, _src_path)
 
 from main.converter import AIToDNGConverter
 

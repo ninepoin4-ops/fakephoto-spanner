@@ -8,17 +8,17 @@ import tempfile
 import numpy as np
 from PIL import Image
 
-# 添加项目根目录到路径
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
+# 添加 src 目录到路径以支持直接运行测试
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'src'))
 
-from src.converters.bayer_dng import rgb_to_bayer
-from src.converters.linear_dng import create_linear_dng
-from src.metadata.camera_database import CameraDatabase
-from src.metadata.depth_of_field import DepthOfFieldGenerator
-from src.metadata.motion_blur import MotionBlurGenerator, MotionType
-from src.metadata.exposure_logic import ExposureLogicGenerator
-from src.metadata.makernotes import MakerNotesGenerator
-from src.main.converter import AIToDNGConverter
+from converters.bayer_dng import rgb_to_bayer
+from converters.linear_dng import create_linear_dng
+from metadata.camera_database import CameraDatabase
+from metadata.depth_of_field import DepthOfFieldGenerator
+from metadata.motion_blur import MotionBlurGenerator, MotionType
+from metadata.exposure_logic import ExposureLogicGenerator
+from metadata.makernotes import MakerNotesGenerator
+from main.converter import AIToDNGConverter
 
 
 def test_bayer_conversion():
@@ -151,14 +151,6 @@ def test_makernotes_generator():
         )
         assert len(makernotes) > 0
         print(f"  {brand}: {len(makernotes)} 字节")
-
-    # 测试AI信息生成
-    ai_info = generator.create_ai_makernotes(
-        prompt="测试图像",
-        seed=12345
-    )
-    assert 'ai_model' in ai_info
-    assert 'seed' in ai_info
 
     print("MakerNotes生成器测试完成")
 

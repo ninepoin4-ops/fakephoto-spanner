@@ -1,0 +1,89 @@
+{
+  "make": "FUJIFILM",
+  "model": "X-H2",
+  "year": 2022,
+  "description": "富士APS-C画幅微单相机，4020万像素，X-Trans CMOS 5 HR传感器",
+  "sensor": {
+    "width": 7728,
+    "height": 5152,
+    "megapixels": 40.0,
+    "cfa_pattern": "GRBG",
+    "bit_depth": 14,
+    "black_level": [512, 512, 512, 512],
+    "white_level": 16383,
+    "iso_range": [160, 12800],
+    "extended_iso_range": [80, 51200],
+    "dynamic_range": 13.5,
+    "sensor_type": "X-Trans CMOS 5 HR",
+    "sensor_size": "23.5x15.7mm",
+    "read_noise_base": 2.3,
+    "shot_noise_factor": 0.011
+  },
+  "lens": {
+    "mount": "Fujifilm X",
+    "typical_lenses": [
+      "XF 16-55mm f/2.8 R LM WR",
+      "XF 23mm f/1.4 R LM WR",
+      "XF 70-300mm f/4-5.6 R LM OIS WR"
+    ]
+  },
+  "features": {
+    "in_body_stabilization": true,
+    "max_shutter_speed": "1/8000",
+    "max_fps": 15,
+    "video_8k": true,
+    "video_4k": true,
+    "video_4k_60p": true,
+    "video_10bit": true,
+    "dual_card_slots": true,
+    "wifi": true,
+    "bluetooth": true,
+    "gps": false
+  },
+  "metadata_template": {
+    "unique_camera_model": "FUJIFILM X-H2",
+    "localized_camera_model": "X-H2",
+    "software": "X-H2 Firmware 1.20",
+    "body_serial_number": "XH2123456",
+    "owner_name": "AI Generated",
+    "artist": "AI Imaging System",
+    "copyright": "Copyright 2026 AI Imaging Lab"
+  },
+  "makernotes_template": {
+    "header": "FUJIFILM",
+    "version": "0100",
+    "firmware": "1.20",
+    "quality": "RAW",
+    "white_balance": "Auto",
+    "focus_mode": "AF-C",
+    "metering_mode": "Multi",
+    "drive_mode": "Single",
+    "flash_mode": "Off",
+    "film_simulation": "Provia/Standard",
+    "dynamic_range": 100,
+    "highlight_tone": 0,
+    "shadow_tone": 0,
+    "color": 0,
+    "sharpness": 0,
+    "noise_reduction": 0
+  },
+  "exif_overrides": {
+    "ExposureProgram": 3,
+    "MeteringMode": 5,
+    "LightSource": 0,
+    "Flash": 16,
+    "SensingMethod": 2,
+    "FileSource": 3,
+    "SceneType": 1,
+    "CustomRendered": 0,
+    "ExposureMode": 0,
+    "WhiteBalance": 0,
+    "DigitalZoomRatio": 1,
+    "FocalLengthIn35mmFilm": 50,
+    "SceneCaptureType": 0,
+    "GainControl": 0,
+    "Contrast": 0,
+    "Saturation": 0,
+    "Sharpness": 0
+  }
+}

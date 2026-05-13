@@ -1,0 +1,87 @@
+{
+  "make": "SONY",
+  "model": "ILCE-7RM5",
+  "year": 2022,
+  "description": "索尼全画幅微单相机，6100万像素，AI自动对焦系统",
+  "sensor": {
+    "width": 9504,
+    "height": 6336,
+    "megapixels": 61.0,
+    "cfa_pattern": "RGGB",
+    "bit_depth": 14,
+    "black_level": [512, 512, 512, 512],
+    "white_level": 16383,
+    "iso_range": [100, 32000],
+    "extended_iso_range": [50, 102400],
+    "dynamic_range": 14.9,
+    "sensor_type": "BSI CMOS",
+    "sensor_size": "35.7x23.8mm",
+    "read_noise_base": 2.5,
+    "shot_noise_factor": 0.007
+  },
+  "lens": {
+    "mount": "Sony E-mount",
+    "typical_lenses": [
+      "FE 24-70mm F2.8 GM II",
+      "FE 50mm F1.2 GM",
+      "FE 70-200mm F2.8 GM OSS II"
+    ]
+  },
+  "features": {
+    "in_body_stabilization": true,
+    "max_shutter_speed": "1/8000",
+    "max_fps": 10,
+    "video_8k": true,
+    "video_4k": true,
+    "video_4k_60p": true,
+    "video_10bit": true,
+    "dual_card_slots": true,
+    "wifi": true,
+    "bluetooth": true,
+    "gps": false
+  },
+  "metadata_template": {
+    "unique_camera_model": "ILCE-7RM5",
+    "localized_camera_model": "α7R V",
+    "software": "ILCE-7RM5 v2.00",
+    "body_serial_number": "A7RV12345",
+    "owner_name": "AI Generated",
+    "artist": "AI Imaging System",
+    "copyright": "Copyright 2026 AI Imaging Lab"
+  },
+  "makernotes_template": {
+    "header": "SONY",
+    "version": "0100",
+    "firmware": "2.00",
+    "quality": "RAW",
+    "white_balance": "Auto",
+    "focus_mode": "AF-C",
+    "metering_mode": "Multi-segment",
+    "drive_mode": "Single",
+    "flash_mode": "Off",
+    "picture_effect": "Off",
+    "creative_style": "Standard",
+    "contrast": 0,
+    "saturation": 0,
+    "sharpness": 0
+  },
+  "exif_overrides": {
+    "ExposureProgram": 3,
+    "MeteringMode": 5,
+    "LightSource": 0,
+    "Flash": 16,
+    "SensingMethod": 2,
+    "FileSource": 3,
+    "SceneType": 1,
+    "CustomRendered": 0,
+    "ExposureMode": 0,
+    "WhiteBalance": 0,
+    "DigitalZoomRatio": 1,
+    "FocalLengthIn35mmFilm": 35,
+    "SceneCaptureType": 0,
+    "GainControl": 0,
+    "Contrast": 0,
+    "Saturation": 0,
+    "Sharpness": 0
+  }
+}

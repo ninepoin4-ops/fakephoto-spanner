@@ -5,6 +5,21 @@ setlocal enabledelayedexpansion
 :: AI图像转DNG工具批处理界面
 :: 版本 1.0.0
 
+:: 检查 Python 版本
+python --version >nul 2>&1
+if errorlevel 1 (
+    echo [错误] 未找到 Python，请先安装 Python 3.8+
+    pause
+    exit /b 1
+)
+
+:: 检查基础依赖（快速检测 numpy）
+python -c "import numpy" >nul 2>&1
+if errorlevel 1 (
+    echo [提示] 基础依赖未安装，请运行: pip install -r requirements.txt
+    echo.
+)
+
 echo.
 echo ========================================
 echo    AI图像转DNG工具 - 简化使用界面

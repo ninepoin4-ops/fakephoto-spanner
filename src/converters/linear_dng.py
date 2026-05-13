@@ -132,6 +132,9 @@ def create_linear_dng(
         271: metadata.get('make', 'AI Camera Corp.'),  # Make
         272: metadata.get('model', 'AI-Simulated DSLR'),  # Model
         305: metadata.get('software', ''),  # Software
+        0xC6A5: metadata.get('body_serial_number', ''),  # BodySerialNumber
+        315: metadata.get('artist', ''),  # Artist
+        33432: metadata.get('copyright', ''),  # Copyright
     }
 
     # DNG专用标签
@@ -238,6 +241,41 @@ def create_linear_dng(
             except:
                 str_val = str(value)
                 extratags.append((tag, 's', len(str_val) + 1, str_val + '\0'))
+
+    # ---- exif_overrides (直接注入，保持正确类型码) ----
+    if 'exif_overrides' in metadata and isinstance(metadata['exif_overrides'], dict):
+        exif_override_map = {
+            'ExposureProgram':         (0x8822, 'H'),
+            'MeteringMode':            (0x9207, 'H'),
+            'LightSource':             (0x9208, 'H'),
+            'Flash':                   (0x9209, 'H'),
+            'SensingMethod':           (0x9213, 'H'),
+            'FileSource':              (0xA300, 'B'),
+            'SceneType':               (0xA301, 'B'),
+            'CustomRendered':          (0xA401, 'H'),
+            'ExposureMode':            (0xA402, 'H'),
+            'WhiteBalance':            (0xA403, 'H'),
+            'DigitalZoomRatio':        (0xA404, '2I'),
+            'FocalLengthIn35mmFilm':   (0xA405, 'H'),
+            'SceneCaptureType':        (0xA406, 'H'),
+            'GainControl':             (0xA407, 'H'),
+            'Contrast':                (0xA408, 'H'),
+            'Saturation':              (0xA409, 'H'),
+            'Sharpness':               (0xA40A, 'H'),
+        }
+        for key, (tag, ttype) in exif_override_map.items():
+            raw = metadata['exif_overrides'].get(key)
+            if raw is not None:
+                try:
+                    if ttype == 'B':
+                        extratags.append((tag, 'B', 1, [int(raw)]))
+                    elif ttype == '2I':
+                        vi = int(raw)
+                        extratags.append((tag, '2I', 1, [vi, 1]))
+                    elif ttype == 'H':
+                        extratags.append((tag, 'H', 1, [int(raw)]))
+                except (ValueError, TypeError):
+                    pass
 
     # 写入DNG文件
     with tifffile.TiffWriter(output_path) as tif:

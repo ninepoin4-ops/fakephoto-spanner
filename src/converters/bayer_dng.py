@@ -89,7 +89,8 @@ def add_bayer_noise(
     bayer_data: np.ndarray,
     bit_depth: int = 14,
     read_noise: float = 2.0,
-    shot_noise_factor: float = 0.01
+    shot_noise_factor: float = 0.01,
+    random_seed: Optional[int] = None
 ) -> np.ndarray:
     """
     向拜耳数据添加模拟的传感器噪声
@@ -97,12 +98,15 @@ def add_bayer_noise(
     参数:
         bayer_data: 拜耳阵列数据
         bit_depth: 原始位深度
-        read_noise: 读取噪声（以DN为单位）
+        read_noise: 读取噪声（以DN为单位），不同传感器差异较大
         shot_noise_factor: 散粒噪声因子
+        random_seed: 随机种子（设为固定值可复现结果）
 
     返回:
         添加噪声后的拜耳数据
     """
+    if random_seed is not None:
+        np.random.seed(random_seed)
     data_float = bayer_data.astype(np.float32)
     max_value = (1 << bit_depth) - 1
 
@@ -176,7 +180,10 @@ def create_bayer_from_rgb(
     output_path: str,
     cfa_pattern: CFAPattern = 'RGGB',
     bit_depth: int = 14,
-    add_noise: bool = True
+    add_noise: bool = True,
+    read_noise: float = 2.0,
+    shot_noise_factor: float = 0.01,
+    random_seed: Optional[int] = None
 ) -> dict:
     """
     从RGB图像文件创建拜耳阵列并保存为numpy文件
@@ -187,6 +194,9 @@ def create_bayer_from_rgb(
         cfa_pattern: CFA模式
         bit_depth: 输出位深度
         add_noise: 是否添加传感器噪声
+        read_noise: 读取噪声（以DN为单位），不同传感器差异较大
+        shot_noise_factor: 散粒噪声因子
+        random_seed: 随机种子（设为固定值可复现结果）
 
     返回:
         包含元数据的字典
@@ -208,9 +218,14 @@ def create_bayer_from_rgb(
     # 转换为拜耳阵列
     bayer_data = rgb_to_bayer(rgb_adjusted, cfa_pattern, bit_depth)
 
-    # 添加噪声
+    # 添加噪声（使用指定的相机噪声参数）
     if add_noise:
-        bayer_data = add_bayer_noise(bayer_data, bit_depth)
+        bayer_data = add_bayer_noise(
+            bayer_data, bit_depth,
+            read_noise=read_noise,
+            shot_noise_factor=shot_noise_factor,
+            random_seed=random_seed
+        )
 
     # 保存为numpy文件
     np.save(output_path, bayer_data)

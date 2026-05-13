@@ -1,4 +1,5 @@
 {
+  "_comment": "fakephoto spanner 主配置文件",
   "output_format": "linear_dng",
   "default_cfa_pattern": "RGGB",
   "default_bit_depth": 14,
@@ -26,5 +27,11 @@
   "white_balance_simulation": true,
   "lens_distortion_simulation": false,
   "chromatic_aberration_simulation": false,
-  "vignetting_simulation": false
+  "vignetting_simulation": false,
+  "ai_semantic_fill": {
+    "_comment": "AI 语义补全：填入 API 地址和密钥后启用，留空 = 禁用。用于生成 GPS、关键词等",
+    "api_url": "",
+    "api_key": "",
+    "model": "gpt-4o-mini"
+  }
 }

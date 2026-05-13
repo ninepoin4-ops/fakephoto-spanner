@@ -6,12 +6,22 @@ AI图像转DNG工具演示
 import os
 import sys
 import tempfile
-from PIL import Image
 
-# 添加项目根目录到路径
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+# 添加 src 目录到路径
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'src'))
 
-from src.main.converter import AIToDNGConverter
+# 依赖检查
+try:
+    import numpy as np
+    from PIL import Image
+except ImportError as e:
+    print(f"[错误] 缺少依赖: {e}")
+    print()
+    print(f"当前 Python: {sys.executable}")
+    print(f"请运行: pip install -r requirements.txt")
+    sys.exit(1)
+
+from main.converter import AIToDNGConverter
 
 
 def main():

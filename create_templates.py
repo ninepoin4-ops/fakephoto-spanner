@@ -5,9 +5,9 @@
 
 import sys
 import os
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'src'))
 
-from src.metadata.makernotes import create_makernotes_templates
+from metadata.makernotes import create_makernotes_templates
 
 if __name__ == "__main__":
     print("创建MakerNotes模板文件...")
